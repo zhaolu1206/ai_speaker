@@ -1,0 +1,40 @@
+{
+  "admin_token": "changeme_replace",
+  "default_backend": "azure_openai",
+  "default_tts": "azure",
+  "default_stt": "whisper",
+  "api_keys": {
+    "azure": {
+      "endpoint": "",
+      "key": "",
+      "region": "",
+      "deployment": "gpt"
+    },
+    "grok": {
+      "key": ""
+    },
+    "google": {
+      "key": ""
+    },
+    "fish": {
+      "key": ""
+    }
+  },
+  "system_prompt": "你是一个友好且简洁的语音助手。",
+  "roles": [
+    {
+      "id": "assistant",
+      "name": "助手",
+      "wake_words": [
+        "助手"
+      ],
+      "model": "azure_openai",
+      "prompt": "你是一个耐心的中文语音助手。",
+      "tts": "azure",
+      "context_size": 20
+    }
+  ],
+  "wakeword": {
+    "porcupine_key_env": "PICO_PORCUPINE_KEY"
+  }
+}

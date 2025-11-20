@@ -1,11 +1,22 @@
-
-version: "3"
+version: "3.8"
 services:
   backend:
     build: ./backend
-    ports:
-      - "8000:8000"
+    container_name: oss_backend
+    restart: unless-stopped
+    network_mode: "host"
+    volumes:
+      - ./backend/config.json:/app/config.json
+      - ./backend/data:/app/data
+      - ./backend/keywords:/app/keywords
+      - /dev/snd:/dev/snd
+    environment:
+      - ADMIN_TOKEN=changeme_replace
   frontend:
     build: ./frontend
+    container_name: oss_frontend
+    restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "3000:5173"
+    environment:
+      - VITE_API_BASE=http://localhost:8000/api
